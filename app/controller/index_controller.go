@@ -33,7 +33,7 @@ func (receiver IndexController) GetIndex(c *gin.Context, helper interfaces.Helpe
 	copyright := helper.GetEnv().GetString("website.copyright", "")
 	// 默认数据
 	pageData := IndexPageData{
-		SiteName:     "木雷短网址",
+		SiteName:     "省点时间站",
 		ICPNumber:    "",
 		PoliceNumber: "",
 		Domain:       host,

@@ -4,8 +4,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{.SiteName}} - 企业级短链接服务平台</title>
+    <title>{{.SiteName}} - 省点时间资源站统一入口</title>
     {{template "styles" .}}
+    <style>
+        .entry-card {
+            text-align: left;
+        }
+
+        .entry-card.selected {
+            border-color: rgba(14, 165, 233, 0.45);
+            box-shadow: 0 8px 24px rgba(14, 165, 233, 0.18);
+        }
+
+        .entry-card .feature-icon {
+            font-size: 1.8rem;
+        }
+
+        .entry-domain {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .entry-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .entry-actions .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .entry-hint {
+            margin-top: 0.8rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .remember-choice {
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        .quick-links {
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        .quick-links a {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 0.35rem 0.9rem;
+            background: var(--surface);
+            transition: all 0.2s ease;
+        }
+
+        .quick-links a:hover {
+            color: var(--primary);
+            border-color: rgba(14, 165, 233, 0.35);
+        }
+
+        .notice-box {
+            margin-top: 2rem;
+            background: #f8fafc;
+            border: 1px solid var(--glass-border);
+            border-radius: 0.9rem;
+            padding: 1rem 1.2rem;
+            text-align: left;
+        }
+
+        .notice-box h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .notice-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -16,52 +111,70 @@
             <div class="hero-content">
                 <div
                     style="margin-bottom: 1rem; display: inline-block; padding: 0.5rem 1rem; background: rgba(14, 165, 233, 0.06); border-radius: 2rem; border: 1px solid rgba(14, 165, 233, 0.1); color: var(--primary); font-size: 0.88rem; font-weight: 600;">
-                    企业级私有化部署首选
+                    三站统一入口，按设备快速分流
                 </div>
-                <h1>{{.SiteName}}</h1>
-                <p>功能完善、高性能的企业级短链接服务平台。支持多域名、AB测试、用户管理、实时统计，满足企业各种复杂场景需求。</p>
+                <h1>省点时间资源站</h1>
+                <p>为 Mac、Windows 和跨平台用户提供统一入口。先选你的设备，再一键进入对应资源站，减少反复搜索的时间成本。</p>
 
                 <div class="action-buttons">
-                    <a href="/admin/" class="cta-button">
-                        进入后台管理
+                    <a id="quickEntryBtn" href="https://sdtime.vip" target="_blank" rel="noopener noreferrer" class="cta-button">
+                        快速进入：综合站
                     </a>
-                    <a href="https://www.mliev.com/docs/dwz" target="_blank" class="cta-button"
+                    <a href="/admin/" class="cta-button"
                         style="background: #f1f5f9; color: var(--text-main); border: 1px solid #e2e8f0; box-shadow: none;">
-                        查看文档
+                        进入站点后台
                     </a>
                 </div>
+                <p id="entryHint" class="entry-hint">默认推荐综合站，如只用单一设备可在下方卡片中切换。</p>
+                <label class="remember-choice">
+                    <input id="rememberChoice" type="checkbox" checked>
+                    记住我的入口偏好（下次访问自动高亮）
+                </label>
 
-                <div class="features">
-                    <div class="feature">
-                        <div class="feature-icon">📦</div>
-                        <h3>独立部署模式</h3>
-                        <p>零依赖部署，支持 SQLite + 内存缓存。无需安装复杂数据库，单文件下载即用，轻松上手。</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">🧪</div>
-                        <h3>AB 测试系统</h3>
-                        <p>支持多版本测试与智能分流。同一短链可配置多个目标 URL，实时统计各版本转化率。</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">👥</div>
-                        <h3>完善的用户管理</h3>
-                        <p>支持多用户注册登录、Token 双重认证。基于角色的权限控制，详细的操作审计日志。</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">⚡</div>
-                        <h3>高性能架构</h3>
-                        <p>Go 语言开发，平均响应 <10ms，单实例支持万级 QPS。多级缓存机制，从容应对高并发。</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">📊</div>
-                        <h3>多维度统计</h3>
-                        <p>实时记录点击数据，提供地理分布、设备信息、时间分布等详细分析报告。</p>
-                    </div>
-                    <div class="feature">
-                        <div class="feature-icon">🛡️</div>
-                        <h3>企业级安全</h3>
-                        <p>敏感信息自动脱敏，防刷机制，IP 访问频率限制，全方位保障数据安全。</p>
-                    </div>
+                <div class="quick-links">
+                    <a href="https://mac.shuiche.cc" target="_blank" rel="noopener noreferrer">Mac 入口</a>
+                    <a href="https://win.shuiche.cc" target="_blank" rel="noopener noreferrer">Windows 入口</a>
+                    <a href="https://sdtime.vip" target="_blank" rel="noopener noreferrer">综合入口</a>
+                </div>
+
+                <div class="features" id="entryCards">
+                    <article class="feature entry-card" data-key="mac" data-name="Mac 站" data-url="https://mac.shuiche.cc">
+                        <div class="feature-icon">🍎</div>
+                        <h3>Mac 资源站</h3>
+                        <div class="entry-domain">mac.shuiche.cc</div>
+                        <p>面向 macOS 用户的独立入口，聚焦常用效率工具、装机清单和使用教程。</p>
+                        <div class="entry-actions">
+                            <a href="https://mac.shuiche.cc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立即进入</a>
+                            <button class="btn btn-secondary select-entry" type="button">设为默认入口</button>
+                        </div>
+                    </article>
+
+                    <article class="feature entry-card" data-key="win" data-name="Windows 站" data-url="https://win.shuiche.cc">
+                        <div class="feature-icon">🪟</div>
+                        <h3>Windows 资源站</h3>
+                        <div class="entry-domain">win.shuiche.cc</div>
+                        <p>面向 Windows 用户的独立入口，覆盖办公、设计、开发等常用场景资源导航。</p>
+                        <div class="entry-actions">
+                            <a href="https://win.shuiche.cc" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立即进入</a>
+                            <button class="btn btn-secondary select-entry" type="button">设为默认入口</button>
+                        </div>
+                    </article>
+
+                    <article class="feature entry-card" data-key="all" data-name="综合站" data-url="https://sdtime.vip">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Win + Mac 综合站</h3>
+                        <div class="entry-domain">sdtime.vip</div>
+                        <p>一体化入口，适合多设备用户。统一查看更新、教程与工具分类，切换更省心。</p>
+                        <div class="entry-actions">
+                            <a href="https://sdtime.vip" target="_blank" rel="noopener noreferrer" class="btn btn-primary">立即进入</a>
+                            <button class="btn btn-secondary select-entry" type="button">设为默认入口</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="notice-box">
+                    <h3>使用说明与合规提示</h3>
+                    <p>本站为资源信息导航入口，请在使用过程中遵守所在地法律法规与版权要求。若涉及版权内容，请优先选择官方正版渠道。</p>
                 </div>
             </div>
         </div>
@@ -69,21 +182,100 @@
 
     <section class="cta-section">
         <div class="container">
-            <h2>立即部署您的私有短链服务</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem; margin-top: 1rem;">支持 Docker 一键部署，几分钟内即可拥有完整的企业级短链系统</p>
+            <h2>从这里开始，按设备直达最合适的资源站</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; margin-top: 1rem;">建议首次访问先选择默认入口，后续将自动高亮并更新顶部快速进入按钮。</p>
             <div class="action-buttons">
-                <a href="https://github.com/muleiwu/dwz-server" target="_blank" class="cta-button">
-                    GitHub 源码
+                <a href="https://mac.shuiche.cc" target="_blank" rel="noopener noreferrer" class="cta-button">
+                    打开 Mac 站
                 </a>
-                <a href="https://cnb.cool/mliev/dwz/dwz-server" target="_blank" class="cta-button"
+                <a href="https://win.shuiche.cc" target="_blank" rel="noopener noreferrer" class="cta-button"
                     style="background: #f1f5f9; color: var(--text-main); border: 1px solid #e2e8f0; box-shadow: none;">
-                    CNB 仓库
+                    打开 Windows 站
+                </a>
+                <a href="https://sdtime.vip" target="_blank" rel="noopener noreferrer" class="cta-button"
+                    style="background: #f1f5f9; color: var(--text-main); border: 1px solid #e2e8f0; box-shadow: none;">
+                    打开综合站
                 </a>
             </div>
         </div>
     </section>
 
     {{template "footer" .}}
+
+    <script>
+        (function () {
+            var STORAGE_KEY = "preferred_entry_site";
+            var cards = document.querySelectorAll(".entry-card");
+            var quickEntryBtn = document.getElementById("quickEntryBtn");
+            var entryHint = document.getElementById("entryHint");
+            var rememberChoice = document.getElementById("rememberChoice");
+
+            function getCardByKey(key) {
+                for (var i = 0; i < cards.length; i++) {
+                    if (cards[i].getAttribute("data-key") === key) {
+                        return cards[i];
+                    }
+                }
+                return null;
+            }
+
+            function applySelection(card, shouldPersist) {
+                if (!card) {
+                    return;
+                }
+
+                for (var i = 0; i < cards.length; i++) {
+                    cards[i].classList.remove("selected");
+                }
+                card.classList.add("selected");
+
+                var name = card.getAttribute("data-name") || "综合站";
+                var url = card.getAttribute("data-url") || "https://sdtime.vip";
+                var key = card.getAttribute("data-key") || "all";
+
+                quickEntryBtn.textContent = "快速进入：" + name;
+                quickEntryBtn.setAttribute("href", url);
+                entryHint.textContent = "当前默认入口已切换为" + name + "，可点击主按钮直接访问。";
+
+                if (shouldPersist && rememberChoice.checked) {
+                    localStorage.setItem(STORAGE_KEY, key);
+                }
+            }
+
+            for (var i = 0; i < cards.length; i++) {
+                (function (card) {
+                    var selectBtn = card.querySelector(".select-entry");
+                    if (selectBtn) {
+                        selectBtn.addEventListener("click", function () {
+                            applySelection(card, true);
+                        });
+                    }
+
+                    card.addEventListener("click", function (event) {
+                        if (event.target && event.target.closest("a")) {
+                            return;
+                        }
+                        applySelection(card, true);
+                    });
+                })(cards[i]);
+            }
+
+            rememberChoice.addEventListener("change", function () {
+                if (!rememberChoice.checked) {
+                    localStorage.removeItem(STORAGE_KEY);
+                } else {
+                    var currentSelected = document.querySelector(".entry-card.selected");
+                    if (currentSelected) {
+                        localStorage.setItem(STORAGE_KEY, currentSelected.getAttribute("data-key") || "all");
+                    }
+                }
+            });
+
+            var saved = localStorage.getItem(STORAGE_KEY);
+            var initialCard = getCardByKey(saved || "all") || getCardByKey("all");
+            applySelection(initialCard, false);
+        })();
+    </script>
 </body>
 
 </html>
