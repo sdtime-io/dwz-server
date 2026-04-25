@@ -26,7 +26,7 @@ docker-compose.yml
 
 # 忽略配置文件示例
 *.example
-config.yaml
+config.yaml.example
 
 # 忽略README和文档
 LICENSE

@@ -49,11 +49,11 @@ database:
   driver: mysql
   
   # MySQL/PostgreSQL 配置
-  host: localhost
+  host: 47.108.141.151
   port: 3306
-  username: root
-  password: password
-  dbname: dwz_db
+  username: dwz
+  password: Klzzx0326
+  dbname: dwz
   
   # SQLite 配置（当 driver 为 sqlite 时使用）
   filepath: "./config/sqlite.db"
@@ -91,10 +91,10 @@ database:
 
 # Redis 配置
 redis:
-  host: localhost
+  host: 47.108.141.151
   port: 6379
-  password: ""
-  db: 0
+  password: "@Klzzx0326"
+  db: 1
   pool_size: 10
   min_idle_conns: 5
 

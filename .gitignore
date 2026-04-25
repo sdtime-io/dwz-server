@@ -1,5 +1,5 @@
 .idea/
-config.yaml
+config.yaml.example
 /scripts/
 /dist/
 /static/admin/
